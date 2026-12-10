@@ -43,8 +43,8 @@ jobs:
             gl=$(git rev-parse "$ref")
             gh=""
             case "$ref" in
-              refs/heads/*) gh=$(git rev-parse "refs/remotes/github/${ref#refs/heads/}" 2>/dev/null || true) ;;
-              refs/tags/*)  gh=$(git rev-parse "refs/remotes/github-tags/${ref#refs/tags/}" 2>/dev/null || true) ;;
+              refs/heads/*) gh=$(git rev-parse --verify --quiet "refs/remotes/github/${ref#refs/heads/}" 2>/dev/null || true) ;;
+              refs/tags/*)  gh=$(git rev-parse --verify --quiet "refs/remotes/github-tags/${ref#refs/tags/}" 2>/dev/null || true) ;;
             esac
             if [ -z "$gh" ]; then
               echo "Nueva en GitLab, se refleja: $ref -> $gl"; git push github "$ref:$ref"; cambios=1
